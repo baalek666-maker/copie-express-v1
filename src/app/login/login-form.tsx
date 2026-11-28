@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { track } from '@/lib/track';
 import { createBrowserSupabase } from '@/lib/supabase-browser';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { CheckCircle2, MailCheck } from 'lucide-react';
 
 export default function LoginForm() {
@@ -31,7 +33,7 @@ export default function LoginForm() {
   // Session déjà active → pas de formulaire de connexion : on va directement
   // au forfait demandé ou à l'app (évite le piège « re-login » d'un prof connecté).
   useEffect(() => {
-    if (mode !== 'login') return;
+    if (mode === 'reset') return;
     const supabase = createBrowserSupabase();
     let cancelled = false;
     (async () => {
@@ -146,6 +148,7 @@ export default function LoginForm() {
           access_token: result.session.access_token,
           refresh_token: result.session.refresh_token,
         });
+        track('Inscription', plan ? { forfait: plan } : undefined);
         if (sessionError) {
           setError('Compte créé. Connecte-toi avec tes identifiants.');
         } else {
@@ -154,6 +157,7 @@ export default function LoginForm() {
         }
       } else if (result.needsManualLogin) {
         // Fallback: try to sign in client-side
+        track('Inscription', plan ? { forfait: plan } : undefined);
         const { error: loginError } = await supabase.auth.signInWithPassword({ email, password });
         if (loginError) {
           setError('Compte créé. Connecte-toi avec tes identifiants.');
@@ -194,14 +198,18 @@ export default function LoginForm() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-secondary/30 p-4">
+    <main className="min-h-screen flex flex-col items-center justify-center gap-6 bg-secondary/30 p-4">
+      <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+        <img src="/favicon.svg" alt="" className="h-8 w-8" />
+        Copie Express
+      </Link>
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle>
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">
             {recoveryReady
               ? 'Nouveau mot de passe'
               : mode === 'signup' ? 'Créer mon compte' : mode === 'reset' ? 'Réinitialiser le mot de passe' : 'Connexion'}
-          </CardTitle>
+          </h1>
           <CardDescription>
             {mode === 'signup'
               ? '5 copies offertes, sans carte bancaire.'
@@ -325,7 +333,6 @@ export default function LoginForm() {
                 <Input
                   id="password"
                   type="password"
-                  placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -343,7 +350,6 @@ export default function LoginForm() {
                   <Input
                     id="confirm-password"
                     type="password"
-                    placeholder="••••••••"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required

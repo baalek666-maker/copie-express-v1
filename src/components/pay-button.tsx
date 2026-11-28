@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { Loader2, Lock } from 'lucide-react';
 import { ApiError, backendJson } from '@/lib/api';
 import { toast } from 'sonner';
+import { track } from '@/lib/track';
 
 export function PayButton({ plan, label }: { plan: string; label: string }) {
   const [loading, setLoading] = useState(false);
 
   async function handlePay() {
     setLoading(true);
+    track('Paiement commence', { forfait: plan });
     try {
       const data = await backendJson<{ url: string }>('/api/stripe/checkout', {
         method: 'POST',

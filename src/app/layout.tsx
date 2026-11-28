@@ -5,6 +5,7 @@ import { ToastContainer } from '@/components/ui/use-toast';
 import { CommandPalette } from '@/components/command-palette';
 import { PlausibleAnalytics } from '@/components/analytics';
 import { CookieBanner } from '@/components/cookie-banner';
+import { TrackClicks } from '@/components/track-clicks';
 import { Figtree, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 
@@ -67,6 +68,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning className={fontVars}>
+      <head>
+        {/* Sans JavaScript, les blocs qui apparaissent au défilement restent visibles. */}
+        <noscript>
+          <style>{'.reveal-rise{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
+      </head>
       <body>
         <ThemeProvider>
           <ToastContainer>
@@ -83,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CookieBanner />
           </ToastContainer>
           <PlausibleAnalytics />
+          <TrackClicks />
         </ThemeProvider>
       </body>
     </html>

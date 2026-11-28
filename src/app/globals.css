@@ -233,3 +233,16 @@ a:active {
 @media (prefers-reduced-motion: reduce) {
   .reveal-rise { transition: none; transform: none; opacity: 1; }
 }
+
+/* ===== Aperçu /apercu-couleur : corail plus soutenu pour les boutons et le petit texte =====
+   Ne s'applique qu'à la page d'aperçu. Les grands titres et les maquettes gardent le corail d'origine. */
+html:has(.apercu-corail) { --primary: 12 76% 46%; --ring: 12 76% 46%; }
+html:has(.apercu-corail) :is(h1, h2),
+html:has(.apercu-corail) .maquette { --primary: 12 76% 60%; }
+html:has(.apercu-corail) .pastille-accroche { --primary: 12 76% 43%; }
+html:has(.apercu-corail) :is(h1, h2) .to-orange-500 { --tw-gradient-to: #ea580c var(--tw-gradient-to-position); }
+html:has(.apercu-corail) [role="img"].text-orange-500 { color: #ea580c; }
+/* Thème sombre : le texte garde le corail clair, seuls les fonds pleins foncent. */
+html.dark:has(.apercu-corail),
+html.dark:has(.apercu-corail) .pastille-accroche { --primary: 12 76% 60%; --ring: 12 76% 60%; }
+html.dark:has(.apercu-corail) .bg-primary:not(.maquette *) { background-color: hsl(12 76% 46%); }

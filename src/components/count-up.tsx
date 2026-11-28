@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Compteur animé : compte de 0 jusqu'à `end` quand le bloc devient visible.
+// La valeur finale est rendue dès le départ : sans JavaScript, le vrai chiffre s'affiche.
 // Format français (espace milliers, virgule décimale). Respecte prefers-reduced-motion.
 export function CountUp({
   end,
@@ -18,7 +19,7 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(end);
 
   useEffect(() => {
     const el = ref.current;
@@ -38,6 +39,7 @@ export function CountUp({
     let started = false;
 
     const animate = () => {
+      setValue(0);
       const t0 = performance.now();
       const step = (now: number) => {
         const p = Math.min((now - t0) / duration, 1);
