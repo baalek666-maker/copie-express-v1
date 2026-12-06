@@ -370,19 +370,21 @@ export function CopiesList({ copies, evaluationId, gradingScale, evaluationTitle
         );
       })}
 
-      <AnimatePresence>
-        {editingCopy && (
-          <CopyEditorDialog
-            key={editingCopy.id}
-            copy={editingCopy}
-            scale={scale}
-            evaluationTitle={evaluationTitle}
-            onClose={() => setEditingId(null)}
-            onSaved={() => { setEditingId(null); router.refresh(); }}
-          />
-        )}
-      </AnimatePresence>
     </div>
+
+    {/* Hors du bloc « space-y-3 » : sinon la fenêtre hérite de sa marge et laisse une bande non assombrie en haut de l'écran. */}
+    <AnimatePresence>
+      {editingCopy && (
+        <CopyEditorDialog
+          key={editingCopy.id}
+          copy={editingCopy}
+          scale={scale}
+          evaluationTitle={evaluationTitle}
+          onClose={() => setEditingId(null)}
+          onSaved={() => { setEditingId(null); router.refresh(); }}
+        />
+      )}
+    </AnimatePresence>
     </MotionConfig>
     </LazyMotion>
   );

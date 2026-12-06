@@ -114,9 +114,9 @@
   .animate-slide-up,
   .animate-pulse-soft,
   .animate-scale-in {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-fill-mode: forwards !important;
+    /* « none » et non une animation raccourcie puis figée : une animation figée qui touche à transform
+       sert de repère aux éléments « fixed » placés dedans, et les fenêtres ne couvrent plus l'écran. */
+    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
