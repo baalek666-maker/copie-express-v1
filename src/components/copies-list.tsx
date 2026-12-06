@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react';
+import * as m from 'motion/react-m';
 import { createBrowserSupabase } from '@/lib/supabase-browser';
 import { ApiError, backendJson } from '@/lib/api';
 import {
@@ -29,6 +31,16 @@ import { ConfidenceBadge } from './confidence-badge';
 import { ErrorTypeBadges, countErrorTypes, countErrorTypesAll } from './error-types';
 import { StudentReport } from './student-report';
 import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
+
+// Animations : mêmes courbes que les variables --ease-out et --ease-in-out de globals.css.
+const loadMotionFeatures = () => import('./motion-features').then((mod) => mod.default);
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
+// Une copie qui change d'état glisse vers sa nouvelle place au lieu d'y sauter.
+const CARD_MOVE = { layout: { duration: 0.28, ease: EASE_IN_OUT } };
+const DIALOG_IN = { duration: 0.2, ease: EASE_OUT };
+const DIALOG_OUT = { duration: 0.15, ease: EASE_OUT };
 
 interface Copy {
   id: string;
@@ -188,6 +200,9 @@ export function CopiesList({ copies, evaluationId, gradingScale, evaluationTitle
   const classErrorTotal = Object.values(classErrors).reduce((s, n) => s + n, 0);
 
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
+    {/* reducedMotion="user" : si l'appareil demande moins d'animations, plus de déplacement ni de zoom, seulement le fondu. */}
+    <MotionConfig reducedMotion="user">
     <div className="space-y-3">
       {showConfetti && <Celebration />}
 
@@ -271,8 +286,8 @@ export function CopiesList({ copies, evaluationId, gradingScale, evaluationTitle
         const grade = frPoints(isValidated ? copy.final_score : score.score);
 
         return (
+          <m.div key={copy.id} layout="position" transition={CARD_MOVE}>
           <Card
-            key={copy.id}
             className={`transition-colors duration-200 ease-out ${isValidated ? 'border-green-300 bg-green-50/50 dark:bg-green-950/20 dark:border-green-800' : ''}`}
           >
             <CardContent className="p-4 sm:p-5">
@@ -351,20 +366,25 @@ export function CopiesList({ copies, evaluationId, gradingScale, evaluationTitle
               </div>
             </CardContent>
           </Card>
+          </m.div>
         );
       })}
 
-      {editingCopy && (
-        <CopyEditorDialog
-          key={editingCopy.id}
-          copy={editingCopy}
-          scale={scale}
-          evaluationTitle={evaluationTitle}
-          onClose={() => setEditingId(null)}
-          onSaved={() => { setEditingId(null); router.refresh(); }}
-        />
-      )}
+      <AnimatePresence>
+        {editingCopy && (
+          <CopyEditorDialog
+            key={editingCopy.id}
+            copy={editingCopy}
+            scale={scale}
+            evaluationTitle={evaluationTitle}
+            onClose={() => setEditingId(null)}
+            onSaved={() => { setEditingId(null); router.refresh(); }}
+          />
+        )}
+      </AnimatePresence>
     </div>
+    </MotionConfig>
+    </LazyMotion>
   );
 }
 
@@ -457,13 +477,26 @@ function CopyEditorDialog({ copy, scale, evaluationTitle, onClose, onSaved }: {
     .filter(({ a }) => !onlyDoubts || (a.confidence ?? 0) < DOUBT_ANSWER_THRESHOLD);
 
   return (
-    <div
+    <m.div
       className="fixed inset-0 z-50 bg-black/50 flex items-stretch sm:items-center justify-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Vérification de la copie de ${name || 'l’élève'}`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: DIALOG_IN }}
+      exit={{ opacity: 0, transition: DIALOG_OUT }}
     >
-      <Card className="w-full max-w-4xl h-full sm:h-auto sm:max-h-[92vh] overflow-auto rounded-none sm:rounded-lg">
+      {/* Mêmes classes que <Card>. « scale » et non une chaîne transform : au repos Motion remet transform à « none »,
+          sinon la fiche élève (position: fixed, plus bas) se calerait sur ce panneau au lieu de l'écran. */}
+      <m.div
+        className={cn(
+          'rounded-lg border bg-card text-card-foreground shadow-sm',
+          'w-full max-w-4xl h-full sm:h-auto sm:max-h-[92vh] overflow-auto rounded-none sm:rounded-lg',
+        )}
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1, transition: DIALOG_IN }}
+        exit={{ opacity: 0, scale: 0.97, transition: DIALOG_OUT }}
+      >
         <CardContent className="p-4 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 min-w-0 space-y-1">
@@ -627,7 +660,7 @@ function CopyEditorDialog({ copy, scale, evaluationTitle, onClose, onSaved }: {
             </Button>
           </div>
         </CardContent>
-      </Card>
-    </div>
+      </m.div>
+    </m.div>
   );
 }
