@@ -153,16 +153,26 @@ a:active {
 /* Chiffres alignés (notes, compteurs, prix) */
 .nums { font-variant-numeric: tabular-nums; }
 
-/* Custom scrollbar */
+/* Barre de défilement fine. Chrome, Edge et Safari gardent le dessin d'origine (::-webkit-scrollbar : pas de
+   flèches, poignée arrondie). Firefox ne connaît pas ces sélecteurs : il reçoit les propriétés standard.
+   Les propriétés standard ne sont pas données à tous : dans Chrome elles remplacent le dessin d'origine
+   et font apparaître des flèches (essai du 09/12/2026). */
 @layer utilities {
+  .scrollbar-thin { --scrollbar-thumb: hsl(var(--muted-foreground) / 0.3); }
   .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
   .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: hsl(var(--muted-foreground) / 0.3);
+    background: var(--scrollbar-thumb);
     border-radius: 4px;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--muted-foreground) / 0.5);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .scrollbar-thin {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
   }
 }
 

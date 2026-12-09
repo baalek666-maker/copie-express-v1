@@ -65,10 +65,17 @@ export const metadata: Metadata = {
   },
 };
 
+// Script en ligne, volontairement minuscule : il ne fait que poser le thème avant le premier affichage.
+const THEME_INIT = `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.classList.toggle('dark',t==='dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning className={fontVars}>
       <head>
+        {/* Thème posé avant le premier affichage (sinon la page claire s'affiche un instant en mode sombre).
+            Même règle que ThemeProvider : choix enregistré, sinon réglage du système. */}
+        <meta name="color-scheme" content="light" suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         {/* Sans JavaScript, les blocs qui apparaissent au défilement restent visibles. */}
         <noscript>
           <style>{'.reveal-rise{opacity:1!important;transform:none!important}'}</style>
