@@ -1,0 +1,1403 @@
+/* Accueil uniquement. La palette du produit et des autres pages reste indépendante. */
+.ce-cahier {
+  --ink: #142f2b;
+  --muted: #4c605d;
+  --green: #12584c;
+  --paper: #faf9f4;
+  --wash: #e6f0e9;
+  --brick: #ae3922;
+  --rule: #d6dfd8;
+  --inline: 0.5rem;
+  --control: 1rem;
+  --inset: 1.5rem;
+  --stack: 2rem;
+  --gutter: clamp(1.125rem, 5vw, 5rem);
+  --section: clamp(4rem, 7.4vw, 7.5rem);
+  --measure: 77rem;
+  --ease: cubic-bezier(0.22, 0.74, 0.24, 1);
+  overflow-x: clip;
+  --background: 50 40% 97%;
+  --foreground: 165 39% 13%;
+  --muted-foreground: 167 11% 33%;
+  --primary: 9 67% 41%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 151 24% 93%;
+  --card: 0 0% 100%;
+  --card-foreground: 165 39% 13%;
+  --border: 153 13% 83%;
+  --ring: 164 62% 25%;
+  --accent: 148 22% 90%;
+  --accent-foreground: 165 39% 13%;
+  color-scheme: light;
+}
+.ce-cahier {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-sans), sans-serif;
+  font-kerning: normal;
+}
+.ce-cahier a,
+.ce-cahier summary,
+.ce-cahier button,
+.ce-cahier input {
+  touch-action: manipulation;
+  transition:
+    background-color 0.17s,
+    color 0.17s,
+    transform 0.17s var(--ease),
+    box-shadow 0.17s;
+}
+.ce-cahier a:focus-visible,
+.ce-cahier summary:focus-visible,
+.ce-cahier input:focus-visible,
+.ce-cahier button:focus-visible {
+  outline: 3px solid #096fb3 !important;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px white !important;
+}
+.ce-cahier ::selection {
+  background: #ffcfb3;
+  color: #19332c;
+}
+.ce-cahier header .header-shell {
+  background: #faf9f4f7;
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(16px);
+}
+.ce-cahier header .container {
+  width: min(calc(100% - var(--gutter) * 2), var(--measure));
+  max-width: none;
+  padding: 0;
+  height: 4.5rem;
+  margin: auto;
+}
+.ce-cahier header .container > a {
+  gap: 0.65rem;
+  letter-spacing: -0.04em;
+  font-size: 1.28rem;
+  font-weight: 780;
+}
+.ce-cahier header nav a {
+  justify-content: center;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 560;
+  min-height: 44px;
+  color: #294440;
+}
+.ce-cahier header nav a:not([data-track]):hover,
+.ce-cahier footer a:hover {
+  color: var(--brick);
+  text-decoration: underline;
+  text-underline-offset: 0.32em;
+}
+.ce-cahier header nav a[href='/login'] {
+  margin-left: clamp(0px, 4vw, 70px);
+}
+.ce-cahier a[data-track],
+.ce-cahier main form button {
+  min-height: 3.375rem;
+  height: auto;
+  padding: 0.9rem 1.5rem;
+  line-height: 1.25;
+  font-size: 1rem;
+  font-weight: 690;
+  letter-spacing: -0.014em;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  box-shadow:
+    0 3px 0 #7f2719,
+    0 6px 12px #81231418;
+  background: var(--brick);
+  color: white;
+  gap: 0.625rem;
+  white-space: normal;
+  text-align: center;
+}
+.ce-cahier a[data-track] svg {
+  margin: 0;
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 0.19s var(--ease);
+}
+.ce-cahier a[data-track]:hover,
+.ce-cahier main form button:hover {
+  background: #942c19;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.ce-cahier a[data-track]:hover svg {
+  transform: translateX(3px);
+}
+.ce-cahier a[data-track]:active,
+.ce-cahier main form button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.ce-cahier header nav a[data-track] {
+  min-height: 44px;
+  padding: 0.66rem 1.1rem;
+  border-radius: 12px;
+  background: var(--ink);
+  font-size: 0.92rem;
+  box-shadow: none;
+}
+.ce-cahier main > section {
+  border: 0;
+}
+.ce-cahier main > section > .max-w-6xl,
+.ce-cahier footer > div.max-w-6xl {
+  max-width: var(--measure);
+}
+.ce-cahier main > section h2 {
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+.ce-cahier main > section h2 .font-serif {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 1.14em;
+  background: none;
+  color: var(--brick);
+}
+.ce-cahier main > section h2 + p {
+  line-height: 1.52;
+  text-wrap: balance;
+  margin-top: 1.1rem !important;
+}
+.ce-cahier main > section [class*='text-muted-foreground'] {
+  color: var(--muted);
+}
+
+/* Première impression */
+.ce-cahier [data-part='opening'] {
+  padding-block: clamp(2.5rem, 3.55vw, 4rem) clamp(3rem, 4.6vw, 5rem);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--paper);
+}
+.ce-cahier [data-part='opening'] > .absolute,
+.ce-cahier .hero-enter--visual > div > .absolute {
+  display: none;
+}
+.ce-cahier [data-part='opening'] > .grid {
+  grid-template-columns: 1.02fr 1fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+}
+.ce-cahier .hero-stagger {
+  min-width: 0;
+}
+.ce-cahier .hero-stagger .pastille-accroche {
+  color: #145344;
+  background: #e2eee5;
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.002em;
+  padding: 0.5rem 0.85rem;
+  line-height: 1.25;
+}
+.ce-cahier .pastille-accroche svg {
+  height: 15px;
+  width: 15px;
+  flex-shrink: 0;
+}
+.ce-cahier .hero-stagger h1 {
+  font-size: clamp(3.2rem, 4.64vw, 4.25rem);
+  line-height: 1.045;
+  letter-spacing: -0.058em;
+  font-weight: 710;
+  margin: 1.4rem 0 0;
+}
+.ce-cahier .hero-stagger h1 span {
+  display: inline;
+  color: var(--brick);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  font-size: 1.089em;
+  background: none;
+  position: relative;
+  text-wrap: balance;
+}
+/* Attacher le trait à la dernière ligne, y compris si Firefox coupe l’italique. */
+.ce-cahier .hero-stagger h1 span:after {
+  content: '';
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  pointer-events: none;
+  bottom: -0.4em;
+  margin-left: -2.55em;
+  width: 2.55em;
+  height: 0.21em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 201 18'%3E%3Cpath d='M4 13 Q83 -1 197 8 Q113 4 50 16' fill='none' stroke='%23de7450' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  transform: rotate(-2deg);
+}
+.ce-cahier .hero-stagger h1 + p {
+  font-size: clamp(1.05rem, 1.35vw, 1.23rem);
+  line-height: 1.55;
+  max-width: 49ch;
+  margin-top: 2rem;
+  color: #384e49;
+  letter-spacing: -0.011em;
+  text-wrap: pretty;
+}
+.ce-cahier .hero-stagger strong {
+  font-weight: 680;
+}
+.ce-cahier .hero-stagger h1 + p strong:first-child {
+  white-space: nowrap;
+}
+.ce-cahier .hero-stagger > .actions-essai {
+  margin-top: 1.55rem;
+  align-items: center;
+  gap: 1.25rem;
+}
+.ce-cahier .hero-stagger a[href='#how'] {
+  padding: 0 0 0.11rem;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  gap: 0.6rem;
+  line-height: 1.4;
+  color: var(--ink);
+  font-size: 0.97rem;
+  font-weight: 620;
+  min-height: 46px;
+  text-decoration: underline;
+  text-decoration-color: #8b9b91;
+  text-underline-offset: 5px;
+}
+.ce-cahier .hero-stagger a[href='#how']:before {
+  content: '';
+  width: 1.35rem;
+  height: 1.35rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' stroke='%2312584c' stroke-width='1.6' fill='none'/%3E%3Cpath d='M12 6v11m-5-5 5 5 5-5' stroke='%2312584c' stroke-width='1.7' fill='none'/%3E%3C/svg%3E");
+}
+.ce-cahier .hero-stagger a[href='#how']:hover {
+  color: var(--brick);
+}
+.ce-cahier .hero-stagger > .avis-prof {
+  margin-top: 1.9rem;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.ce-cahier .hero-stagger > .avis-prof span {
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-weight: 510;
+}
+.ce-cahier .hero-stagger [role='img'] {
+  color: #ad4714;
+  letter-spacing: 0.06em;
+  font-size: 0.84rem;
+}
+.ce-cahier .hero-stagger p:last-child {
+  margin: 0.4rem 0 0 5rem;
+  font-size: 0.82rem;
+}
+
+/* Aperçu produit */
+.ce-cahier .hero-enter--visual {
+  isolation: isolate;
+  position: relative;
+  min-width: 0;
+  margin: 0 4% 0 3%;
+  padding: 11% 3.2% 12%;
+  display: grid;
+  align-items: center;
+}
+.ce-cahier .hero-enter--visual:before,
+.ce-cahier .hero-enter--visual:after {
+  content: '';
+  position: absolute;
+  inset: 1% -1% 2% -2%;
+  border-radius: 1% 4% 4% 1%;
+  transform: rotate(5deg);
+  background: #175546;
+  box-shadow:
+    0 2px 0 #0b3328,
+    0 10px 24px -11px #0f332b60;
+  z-index: -3;
+}
+.ce-cahier .hero-enter--visual:after {
+  background-color: #edf3e6;
+  background-image:
+    linear-gradient(90deg, transparent 11%, #db917780 11% calc(11% + 1px), transparent calc(11% + 1px)),
+    linear-gradient(#578c811e 1px, transparent 1px), linear-gradient(90deg, #578c811e 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    19px 19px,
+    19px 19px;
+  inset: 2% -1% 1% -1%;
+  transform: rotate(-4deg);
+  box-shadow:
+    0 1px 0 #b5c5b2,
+    0 3px 0 #fafcef,
+    0 4px 0 #b5c5b2,
+    0 6px 0 #e7e8d7,
+    0 14px 26px -8px #18312a24;
+  z-index: -2;
+}
+.ce-cahier .desk {
+  background: url('/cahier.svg') center/100% 100% no-repeat;
+  display: block;
+  position: absolute;
+  width: 118%;
+  height: 111%;
+  top: -6%;
+  left: -8%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.ce-cahier .hero-enter--visual .maquette > div {
+  box-shadow:
+    0 2px 2px #0b322015,
+    0 17px 30px -15px #18332e5c,
+    0 1px 0 #fff inset;
+  border-radius: 18px;
+  border: 1px solid #214d3d1c;
+  background: white;
+}
+.ce-cahier .hero-enter--visual .maquette > div > div:first-child {
+  background: var(--ink);
+  color: #fff;
+  padding: 13px 18px;
+  border: none;
+}
+.ce-cahier .hero-enter--visual .maquette > div > div:first-child .bg-gradient-to-br {
+  background: #df593c;
+}
+.ce-cahier .hero-enter--visual .maquette > div > div:nth-child(2) {
+  background: #fffefb;
+  padding: 1.3rem;
+  display: grid;
+  gap: 14px;
+}
+.ce-cahier .hero-enter--visual .maquette > div > div:nth-child(2) > * {
+  margin: 0;
+}
+.ce-cahier .hero-enter--visual h3 {
+  font-size: 1.32rem;
+  letter-spacing: -0.035em;
+}
+.ce-cahier .hero-enter--visual .grid > div {
+  background: #f4f5ef;
+  border: none;
+  border-radius: 11px;
+}
+.ce-cahier .hero-enter--visual .grid > div:first-child {
+  background: #fcece2;
+}
+.ce-cahier .hero-enter--visual .grid > div:first-child > div {
+  display: none;
+}
+.ce-cahier .hero-enter--visual .maquette .grid p:first-of-type {
+  font-size: 0.72rem;
+}
+.ce-cahier .hero-enter--visual .maquette .grid p:last-of-type:not(.font-bold) {
+  font-size: 0.66rem;
+}
+.ce-cahier .hero-enter--visual .maquette .grid + div > div {
+  border: 0;
+  border-top: 1px solid #e4e6df;
+  border-radius: 0;
+  padding: 11px 0 7px;
+  gap: 12px;
+}
+.ce-cahier .hero-enter--visual .maquette .grid + div p {
+  font-size: 0.84rem;
+  font-weight: 610;
+}
+.ce-cahier .hero-enter--visual .maquette .grid + div .bg-primary {
+  background: #d85c3c;
+}
+.ce-cahier .hero-enter--visual .maquette .grid + div .bg-green-500 {
+  background: #26815a;
+}
+
+/* Bandeau */
+.ce-cahier [data-part='band'] {
+  padding: 1.75rem 0;
+  background: #f1f0e9;
+  border-block: 1px solid var(--rule);
+}
+.ce-cahier [data-part='band'] .w-max {
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  color: #345b4f;
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.ce-cahier [data-part='band'] .w-max + .w-max {
+  margin-top: 0.74rem;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  color: #65594a;
+}
+.ce-cahier [data-part='band'] span[class*='px-5'] {
+  padding-inline: 1.45rem;
+}
+.ce-cahier [data-part='figures'] {
+  padding-block: 3.75rem;
+  background: var(--ink);
+  color: #fff;
+}
+.ce-cahier [data-part='figures'] > .max-w-6xl {
+  padding: 0;
+}
+.ce-cahier [data-part='figures'] .text-primary {
+  font-size: clamp(2.7rem, 4vw, 4rem);
+  font-weight: 560;
+  letter-spacing: -0.05em;
+  line-height: 1.14;
+  color: #fffded;
+}
+.ce-cahier [data-part='figures'] .text-muted-foreground {
+  color: #d2e7dc;
+  font-size: 1rem;
+}
+.ce-cahier [data-part='figures'] .grid > div + div {
+  border-left: 1px solid #ffffff3b;
+}
+.ce-cahier [data-part='figures'] .grid .text-muted-foreground {
+  font-size: 0.92rem;
+  margin-top: 0.58rem;
+}
+.ce-cahier [data-part='figures'] p {
+  margin-bottom: 2.1rem;
+}
+
+/* Étapes */
+.ce-cahier #how {
+  background: var(--paper);
+}
+.ce-cahier #how .space-y-20 > div + div {
+  margin-top: 4.5rem;
+}
+.ce-cahier #how .space-y-20 .grid:has(> .space-y-4) {
+  gap: clamp(1.65rem, 6.6vw, 7.5rem);
+}
+.ce-cahier #how .grid > .space-y-4 {
+  max-width: 31rem;
+  margin-inline: auto;
+}
+.ce-cahier #how .grid > .space-y-4 > h3 {
+  font-size: clamp(1.9rem, 2.85vw, 2.85rem);
+  line-height: 1.07;
+  letter-spacing: -0.044em;
+  text-wrap: balance;
+  font-weight: 660;
+}
+.ce-cahier #how .grid > .space-y-4 > p {
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.ce-cahier #how .grid > .space-y-4 > .inline-flex {
+  color: var(--green);
+  font-weight: 660;
+  font-size: 1rem;
+  gap: 0.8rem;
+}
+.ce-cahier #how .inline-flex > .h-7 {
+  background: var(--green);
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.2rem;
+}
+.ce-cahier #how .grid > .space-y-4 > ul {
+  padding-top: 0.55rem;
+  font-size: 1rem;
+}
+.ce-cahier #how .grid > .space-y-4 > ul svg,
+.ce-cahier .text-green-600 {
+  color: #187056;
+}
+.ce-cahier #how .maquette {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 3.8vw, 3rem);
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(#12584c0a 1px, transparent 1px), linear-gradient(90deg, #12584c0a 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: 26px;
+}
+.ce-cahier #how .maquette > div {
+  box-shadow: 0 12px 25px -12px #223a3445;
+}
+.ce-cahier #how .space-y-20 > div:nth-child(2) .maquette {
+  background-color: #f5e6db;
+}
+.ce-cahier #how .space-y-20 > div:nth-child(3) .maquette {
+  width: 100%;
+  padding-block: 1.8rem;
+  background-color: #eeeadc;
+}
+.ce-cahier #how .space-y-20 > div:last-child .maquette > div {
+  margin: auto;
+  box-shadow: none;
+}
+.ce-cahier #how ul li + li {
+  margin-top: 0.72rem;
+}
+
+/* Bénéfices */
+.ce-cahier [data-part='features'] {
+  background: var(--wash);
+}
+.ce-cahier [data-part='features'] .grid,
+.ce-cahier [data-part='life'] .grid {
+  gap: 1.7rem 2.6rem;
+}
+.ce-cahier [data-part='features'] .bg-card,
+.ce-cahier [data-part='life'] .bg-card {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid #b6ccc2;
+  border-radius: 0;
+  transform: none;
+}
+.ce-cahier [data-part='features'] .bg-card > div,
+.ce-cahier [data-part='life'] .bg-card > div {
+  padding: 1.8rem 0 1rem;
+  text-align: left;
+}
+.ce-cahier [data-part='features'] .bg-card > div > div,
+.ce-cahier [data-part='life'] .bg-card > div > div {
+  background: transparent;
+  justify-content: start;
+  height: 2rem;
+  color: var(--green);
+  margin: 0;
+}
+.ce-cahier [data-part='features'] .bg-card svg,
+.ce-cahier [data-part='life'] .bg-card svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.65;
+}
+.ce-cahier [data-part='features'] .bg-card h3,
+.ce-cahier [data-part='life'] .bg-card h3 {
+  font-size: 1.33rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-top: 1.3rem;
+}
+.ce-cahier [data-part='features'] .bg-card p,
+.ce-cahier [data-part='life'] .bg-card p {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-top: 0.5rem;
+}
+.ce-cahier [data-part='features'] .grid > div:last-child {
+  grid-column: 1/-1;
+}
+.ce-cahier [data-part='features'] .grid > div:last-child .bg-card > div {
+  display: grid;
+  grid-template-columns: 2.8rem auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.ce-cahier [data-part='features'] .grid > div:last-child .bg-card > div > * {
+  margin: 0;
+}
+
+/* Avis */
+.ce-cahier [data-part='voices'] {
+  background: var(--paper);
+}
+.ce-cahier [data-part='voices'] .bg-card {
+  border: 1px solid var(--rule);
+  border-radius: 1.35rem;
+  box-shadow: 0 6px 12px #20362e06;
+  background: #fffefa;
+}
+.ce-cahier [data-part='voices'] .bg-card > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-items: start;
+  padding: clamp(1.3rem, 2.25vw, 2.2rem);
+}
+.ce-cahier [data-part='voices'] .bg-card > div > p {
+  margin-top: 1.6rem;
+  margin-bottom: 2.2rem;
+  font: 400 1.65rem/1.26 var(--font-serif);
+  color: var(--ink);
+}
+.ce-cahier [data-part='voices'] .bg-card > div > div:last-child {
+  margin-top: auto;
+}
+.ce-cahier [data-part='voices'] .bg-card .bg-gradient-to-br {
+  background: var(--green);
+}
+.ce-cahier [data-part='voices'] .bg-card svg {
+  color: #ac431d;
+}
+.ce-cahier [data-part='life'] {
+  background: #f4e8db;
+}
+.ce-cahier [data-part='life'] .bg-card {
+  border-color: #d6beab;
+}
+.ce-cahier [data-part='life'] .bg-card > div > div {
+  color: var(--brick);
+}
+
+/* Formules */
+.ce-cahier [data-part='pricing'] {
+  background: var(--paper);
+}
+.ce-cahier [data-part='pricing'] .grid {
+  gap: 1.1rem;
+}
+.ce-cahier [data-part='pricing'] .bg-card {
+  border-radius: 20px;
+  box-shadow: none;
+  background: #fffefa;
+  border: 1px solid var(--rule);
+}
+.ce-cahier [data-part='pricing'] .grid > div:last-child .bg-card {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+  box-shadow: 0 14px 22px -12px #19332c3f;
+}
+.ce-cahier [data-part='pricing'] .grid > div:last-child :is(.text-primary, .text-muted-foreground, li svg) {
+  color: #d6e8df;
+}
+.ce-cahier [data-part='pricing'] .bg-card > .absolute {
+  background: #ffcb98;
+  color: #342617;
+  padding: 0.32rem 0.8rem;
+  top: -0.9rem;
+}
+.ce-cahier [data-part='pricing'] .bg-card > .p-6 {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex: 1;
+  padding: 2rem clamp(1.1rem, 1.7vw, 1.55rem) 1.45rem;
+}
+.ce-cahier [data-part='pricing'] .text-4xl {
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  font-size: 2.85rem;
+  font-weight: 660;
+}
+.ce-cahier [data-part='pricing'] .bg-card p {
+  min-height: 3.8rem;
+  font-size: 0.95rem;
+  line-height: 1.38;
+}
+.ce-cahier [data-part='pricing'] ul {
+  border-top: 1px solid #92a69860;
+  padding: 1.4rem 0 2rem;
+  width: 100%;
+}
+.ce-cahier [data-part='pricing'] .bg-card a {
+  margin-top: auto;
+  box-shadow: none;
+  min-height: 48px;
+  color: var(--green);
+  background: var(--wash);
+  font-size: 0.96rem;
+  padding: 12px;
+}
+.ce-cahier [data-part='pricing'] .bg-card a:hover {
+  background: #d1e6d9;
+}
+.ce-cahier [data-part='pricing'] .grid > div:last-child a {
+  color: var(--ink);
+  background: #ffcb98;
+}
+.ce-cahier [data-part='pricing'] .grid > div:last-child a:hover {
+  background: #ffe5c7;
+}
+
+/* Questions */
+.ce-cahier [data-part='faq'] {
+  background: white;
+}
+.ce-cahier [data-part='faq'] > .max-w-3xl {
+  max-width: var(--measure);
+  display: grid;
+  grid-template-columns: 9fr 14fr;
+  gap: 4rem;
+}
+.ce-cahier [data-part='faq'] h2 {
+  text-align: left;
+  font-size: clamp(2.35rem, 3.4vw, 3.4rem);
+}
+.ce-cahier [data-part='faq'] .space-y-3,
+.ce-cahier [data-part='faq'] .space-y-3 > * + * {
+  margin: 0;
+}
+.ce-cahier [data-part='faq'] details {
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+.ce-cahier summary {
+  font-size: 1.07rem;
+  letter-spacing: -0.012em;
+}
+.ce-cahier summary:hover,
+.ce-cahier details[open] summary {
+  color: var(--green);
+}
+.ce-cahier details summary.flex {
+  padding: 1.25rem 0;
+  font-weight: 600;
+  gap: 0.75rem;
+}
+.ce-cahier details summary svg:first-child {
+  display: none;
+}
+.ce-cahier details summary svg:last-child {
+  color: var(--green);
+  width: 20px;
+  height: 20px;
+}
+.ce-cahier details > div.px-4 {
+  padding: 0 1.3rem 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+.ce-cahier details[open] {
+  background: #fafcf9;
+}
+
+/* Inscription */
+.ce-cahier [data-part='last'] {
+  background: var(--ink);
+}
+.ce-cahier [data-part='last'] > .absolute {
+  display: none;
+}
+.ce-cahier [data-part='last'] .max-w-2xl {
+  max-width: 52rem;
+}
+.ce-cahier [data-part='last'] h2 {
+  color: #fffef6;
+}
+.ce-cahier [data-part='last'] h2 .font-serif {
+  color: #ffbc91;
+}
+.ce-cahier [data-part='last'] form {
+  max-width: 35rem;
+  gap: 12px;
+  margin-top: 2rem;
+}
+.ce-cahier [data-part='last'] form input {
+  border-radius: 14px;
+  height: 54px;
+  font-size: 1rem;
+  background: #fff;
+}
+.ce-cahier [data-part='last'] form button {
+  box-shadow: none;
+  color: var(--ink);
+  background: #ffbe91;
+}
+.ce-cahier [data-part='last'] form button:hover {
+  background: #ffdac1;
+}
+.ce-cahier [data-part='last'] .text-zinc-400 {
+  color: #cee1d6;
+  font-size: 0.86rem;
+}
+.ce-cahier footer {
+  background: var(--paper);
+  padding: 2.8rem var(--gutter);
+}
+.ce-cahier footer .text-muted-foreground {
+  color: #455b54;
+}
+
+/* Adaptation aux largeurs intermédiaires et mobiles */
+@media (max-width: 1180px) {
+  .ce-cahier [data-part='pricing'] .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+  .ce-cahier [data-part='pricing'] .bg-card p {
+    min-height: 2.8rem;
+  }
+  .ce-cahier .hero-stagger > .actions-essai {
+    gap: 1rem;
+  }
+  .ce-cahier .hero-stagger a[data-track] {
+    padding-inline: 1rem;
+  }
+  .ce-cahier .hero-stagger a[href='#how'] {
+    font-size: 0.92rem;
+  }
+  .ce-cahier .hero-stagger > .avis-prof {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .ce-cahier .hero-stagger p:last-child {
+    margin-left: 0;
+  }
+  .ce-cahier .hero-enter--visual .maquette > div > div:nth-child(2) {
+    padding: 1rem;
+  }
+}
+@media (max-width: 1030px) {
+  .ce-cahier [data-part='opening'] > .grid {
+    grid-template-columns: 100%;
+    max-width: 42rem;
+    gap: 3.5rem;
+  }
+  .ce-cahier .hero-stagger {
+    text-align: center;
+  }
+  .ce-cahier .hero-stagger h1 {
+    font-size: clamp(2rem, 7.3vw, 4.35rem);
+  }
+  .ce-cahier .hero-stagger h1 + p {
+    margin-inline: auto;
+  }
+  .ce-cahier .hero-stagger > .actions-essai,
+  .ce-cahier .hero-stagger > .avis-prof {
+    justify-content: center;
+  }
+  .ce-cahier .hero-stagger > .avis-prof {
+    margin-top: 2rem;
+  }
+  .ce-cahier .hero-enter--visual {
+    max-width: 34rem;
+    width: 86%;
+    margin: auto;
+    padding-block: 4.5rem;
+  }
+  .ce-cahier header nav a[href='/login'] {
+    margin: 0;
+  }
+  .ce-cahier header nav a {
+    padding-inline: 0.5rem;
+  }
+  .ce-cahier #how .grid > .space-y-4 {
+    max-width: 100%;
+  }
+  .ce-cahier #how .space-y-20 {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+  .ce-cahier #how .space-y-20 .grid:has(> .space-y-4) {
+    grid-template-columns: 100%;
+  }
+  .ce-cahier #how .space-y-20 .grid > .space-y-4 {
+    order: -1;
+  }
+  .ce-cahier [data-part='faq'] > .max-w-3xl {
+    grid-template-columns: 100%;
+    gap: 2rem;
+    max-width: 43rem;
+  }
+  .ce-cahier [data-part='faq'] h2 {
+    text-align: center;
+  }
+  .ce-cahier [data-part='voices'] .grid {
+    grid-template-columns: 1fr;
+    max-width: 39rem;
+    margin-inline: auto;
+  }
+  .ce-cahier [data-part='voices'] .bg-card > div > p {
+    margin-top: 1rem;
+    margin-bottom: 1.55rem;
+  }
+  .ce-cahier [data-part='features'] .grid > div:last-child .bg-card > div {
+    display: block;
+  }
+  .ce-cahier [data-part='features'] .grid > div:last-child .bg-card h3 {
+    margin-top: 1.3rem;
+  }
+  .ce-cahier [data-part='features'] .grid > div:last-child .bg-card p {
+    margin-top: 0.5rem;
+  }
+}
+@media (max-width: 820px) {
+  .ce-cahier header .container {
+    height: 4.1rem;
+    width: calc(100% - 2 * var(--gutter));
+  }
+  .ce-cahier header nav a:nth-child(-n + 3) {
+    display: none;
+  }
+  .ce-cahier header .container > a {
+    font-size: 1.08rem;
+    gap: 0.46rem;
+  }
+  .ce-cahier header nav a[data-track] {
+    padding-inline: 0.85rem;
+    font-size: 0.88rem;
+  }
+  .ce-cahier header nav {
+    gap: 4px;
+  }
+  .ce-cahier header nav a[href='/login'] {
+    font-size: 0.88rem;
+  }
+  .ce-cahier main > section h2 {
+    font-size: clamp(2rem, 6.6vw, 2.95rem);
+  }
+  .ce-cahier .hero-stagger h1 span {
+    font-size: 1.1em;
+  }
+  .ce-cahier .hero-enter--visual {
+    padding-block: 3.5rem;
+  }
+  .ce-cahier [data-part='features'] .grid,
+  .ce-cahier [data-part='life'] .grid {
+    gap: 1.3rem;
+  }
+  .ce-cahier [data-part='features'] .bg-card > div,
+  .ce-cahier [data-part='life'] .bg-card > div {
+    padding-block: 1.3rem 0.6rem;
+  }
+}
+@media (max-width: 639px) {
+  .ce-cahier [data-part='opening'] {
+    padding-top: 2.65rem;
+    padding-bottom: 3.4rem;
+  }
+  .ce-cahier [data-part='opening'] > .grid {
+    gap: 2.4rem;
+  }
+  .ce-cahier .hero-stagger {
+    text-align: left;
+  }
+  .ce-cahier .hero-stagger h1 {
+    font-size: clamp(1.86rem, 9.85vw, 3.8rem);
+    margin-top: 1.28rem;
+  }
+  .ce-cahier .hero-stagger h1 span {
+    font-size: 1.09em;
+  }
+  .ce-cahier .hero-stagger h1 + p {
+    font-size: 1.045rem;
+    line-height: 1.52;
+    margin-top: 1.45rem;
+    margin-left: 0;
+  }
+  .ce-cahier .hero-stagger > .actions-essai {
+    margin-top: 1.4rem;
+    gap: 0.6rem;
+  }
+  .ce-cahier .hero-stagger > .actions-essai > span,
+  .ce-cahier .hero-stagger a[data-track] {
+    width: 100%;
+  }
+  .ce-cahier .hero-stagger > .avis-prof {
+    margin-top: 0.95rem;
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .ce-cahier .hero-stagger > .avis-prof > div {
+    display: inline-block;
+    margin-right: 0.45rem;
+  }
+  .ce-cahier .hero-stagger p:last-child {
+    margin-top: 0.4rem;
+  }
+  .ce-cahier .hero-stagger .pastille-accroche {
+    font-size: 0.815rem;
+  }
+  .ce-cahier .hero-enter--visual {
+    width: 93%;
+    padding: 10% 3% 12%;
+    margin: 0 5% 0 2%;
+  }
+  .ce-cahier .desk {
+    width: 116%;
+    height: 100%;
+    left: -6%;
+    top: 0;
+    transform: scaleY(1.16);
+  }
+  .ce-cahier .hero-enter--visual .maquette > div > div:nth-child(2) {
+    padding: 11px;
+    gap: 10px;
+  }
+  .ce-cahier .hero-enter--visual .maquette > div > div:first-child {
+    padding: 9px 11px;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid {
+    gap: 4px;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid > div {
+    padding: 7px;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid p:first-of-type {
+    font-size: 0.63rem;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .ce-cahier .hero-enter--visual .grid p svg {
+    display: none;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid p {
+    font-size: 0.725rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid + div > div {
+    gap: 8px;
+    padding: 8px 0 4px;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid + div p {
+    font-size: 0.75rem;
+  }
+  .ce-cahier .hero-enter--visual h3 {
+    font-size: 1rem;
+  }
+  .ce-cahier .hero-stagger a[href='#how'] {
+    font-size: 1rem;
+  }
+  .ce-cahier [data-part='band'] {
+    padding-block: 1.4rem;
+  }
+  .ce-cahier [data-part='figures'] .grid > div + div {
+    border: 0;
+    border-top: 1px solid #ffffff3b;
+    padding-top: 1.4rem;
+  }
+  .ce-cahier [data-part='pricing'] .grid {
+    grid-template-columns: 1fr;
+    gap: 1.7rem;
+  }
+  .ce-cahier [data-part='pricing'] .bg-card > .p-6 {
+    padding: 1.7rem 1.4rem;
+  }
+  .ce-cahier [data-part='pricing'] .bg-card p {
+    min-height: 0;
+  }
+  .ce-cahier [data-part='pricing'] ul {
+    padding-bottom: 1.5rem;
+  }
+  .ce-cahier #how .maquette {
+    padding: 0.75rem;
+    border-radius: 16px;
+  }
+  .ce-cahier #how .space-y-20 > div:last-child .maquette {
+    padding-inline: 0;
+  }
+  .ce-cahier #how .space-y-20 > div + div {
+    margin-top: 3rem;
+  }
+  .ce-cahier #how .grid > .space-y-4 > p {
+    font-size: 1rem;
+  }
+  .ce-cahier [data-part='voices'] .bg-card > div > p {
+    font-size: 1.47rem;
+  }
+  .ce-cahier [data-part='last'] form > div {
+    flex: auto;
+  }
+  .ce-cahier footer nav.flex {
+    gap: 4px 0.7rem;
+  }
+  .ce-cahier footer {
+    padding-inline: var(--gutter);
+  }
+  .ce-cahier header .container {
+    width: calc(100% - 1.6rem);
+  }
+  .ce-cahier header nav a[data-track] {
+    padding-inline: 0.77rem;
+    font-size: 0.81rem;
+  }
+  .ce-cahier header nav a[href='/login'] {
+    padding-inline: 0.37rem;
+    font-size: 0.81rem;
+  }
+  .ce-cahier header .container > a {
+    font-size: 1rem;
+  }
+  .ce-cahier main > section h2 + p {
+    font-size: 1rem;
+  }
+  .ce-cahier details summary.flex {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 365px) {
+  .ce-cahier header .container {
+    width: calc(100% - 1rem);
+  }
+  .ce-cahier header .container > a {
+    font-size: 0.9rem;
+    gap: 0.28rem;
+  }
+  .ce-cahier header nav a[data-track] {
+    padding-inline: 0.56rem;
+  }
+  .ce-cahier .hero-stagger .pastille-accroche {
+    font-size: 0.76rem;
+    padding-inline: 0.6rem;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid > div {
+    padding: 5px;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid p:nth-of-type(2) {
+    font-size: 0.63rem;
+  }
+  .ce-cahier #how .maquette {
+    padding: 0.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ce-cahier .hero-enter--visual .maquette .grid + div > div .h-full {
+    transform-origin: left;
+    animation: ce-meter 0.84s var(--ease) both;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid + div > div:nth-child(2) .h-full {
+    animation-delay: 0.11s;
+  }
+  .ce-cahier .hero-enter--visual .maquette .grid + div > div:nth-child(3) .h-full {
+    animation-delay: 0.22s;
+  }
+  @keyframes ce-meter {
+    from {
+      transform: scaleX(0.04);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-cahier * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.ce-cahier main > section[data-part]:not([data-part='band']) {
+  padding-inline: var(--gutter);
+}
+.ce-cahier main > section[data-part]:not([data-part='opening'], [data-part='band'], [data-part='figures']) {
+  padding-block: var(--section);
+}
+.ce-cahier main .hero-stagger > p:last-child {
+  margin-top: 0.45rem !important;
+}
+.ce-cahier [data-part='pricing'] .bg-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ce-cahier [data-part='pricing'] .bg-card > .p-6 > ul {
+  flex: 1;
+}
+@media (max-width: 639px) {
+  .ce-cahier .desk {
+    width: 115%;
+    height: 104%;
+    top: -2%;
+    left: -7%;
+    transform: none;
+  }
+  .ce-cahier .hero-stagger h1 + p strong:first-child {
+    white-space: normal;
+  }
+}
+@media (max-width: 365px) {
+  .ce-cahier .hero-stagger .pastille-accroche {
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+    font-size: 0.74rem;
+  }
+  .ce-cahier #how .maquette .truncate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+  }
+}
+@media (min-width: 1031px) and (max-width: 1240px) {
+  .ce-cahier .hero-stagger a[data-track] {
+    white-space: nowrap;
+    font-size: 0.915rem;
+    padding-inline: 0.85rem;
+  }
+  .ce-cahier .hero-stagger a[href='#how'] {
+    font-size: 0.875rem;
+    gap: 0.45rem;
+  }
+  .ce-cahier .hero-stagger > .actions-essai {
+    gap: 0.82rem;
+  }
+}
+@media (min-width: 1031px) and (max-width: 1110px) {
+  .ce-cahier .hero-stagger a[href='#how']:before {
+    display: none;
+  }
+}
+
+.ce-cahier #how,
+.ce-cahier main,
+.ce-cahier summary,
+.ce-cahier main :is(input, button, a) {
+  scroll-margin-top: 5.25rem;
+}
+.ce-cahier header nav a[data-track]:hover {
+  background: #216456;
+  color: white;
+}
+@media (max-width: 1030px) {
+  .ce-cahier [data-part='opening'] {
+    padding-block: 3rem 3.9rem;
+  }
+}
+@media (max-width: 639px) {
+  .ce-cahier [data-part='opening'] {
+    padding-block: 2.55rem 3.45rem;
+  }
+}
+@media (min-width: 1031px) and (max-height: 800px) {
+  .ce-cahier [data-part='opening'] {
+    padding-block: 2.55rem 2.75rem;
+  }
+  .ce-cahier .hero-stagger h1 {
+    font-size: clamp(3rem, 4.35vw, 4.1rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-cahier a[data-track]:is(:hover, :active),
+  .ce-cahier a[data-track]:hover svg,
+  .ce-cahier main form button:is(:hover, :active) {
+    transform: none;
+  }
+}
+
+@media (min-width: 1031px) and (max-width: 1240px) {
+  .ce-cahier .hero-stagger > .avis-prof {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .ce-cahier .hero-stagger p:last-child {
+    margin-left: 0;
+  }
+}
+@media (max-width: 639px) {
+  .ce-cahier .hero-stagger > .avis-prof span {
+    font-size: 0.92rem;
+  }
+}
+
+/* Encre de nuit : le papier des exemples reste clair comme les copies originales. */
+.dark .ce-cahier {
+  color-scheme: dark;
+  --background: 165 30% 9%;
+  --foreground: 150 28% 94%;
+  --muted-foreground: 150 16% 78%;
+  --card: 165 23% 13%;
+  --card-foreground: 150 28% 94%;
+  --primary: 15 96% 76%;
+  --secondary: 165 24% 16%;
+  --border: 160 14% 30%;
+  --paper: #10201e;
+  --ink: #f3f5ef;
+  --muted: #c0d0ca;
+  --green: #99dec2;
+  --brick: #ffac91;
+  --wash: #18312d;
+  --rule: #39534c;
+}
+.dark .ce-cahier header .header-shell {
+  background: #10201ef7;
+}
+.dark .ce-cahier header nav a,
+.dark .ce-cahier .hero-stagger h1 + p,
+.dark .ce-cahier footer .text-muted-foreground {
+  color: #d5e5dd;
+}
+.dark .ce-cahier header nav a[data-track],
+.dark .ce-cahier :is(.hero-stagger, #how, [data-part='voices']) a[data-track] {
+  color: #221a16;
+  background: var(--brick);
+  box-shadow: none;
+}
+.dark .ce-cahier :is(header, .hero-stagger, #how, [data-part='voices']) a[data-track]:hover {
+  background: #ffceb8;
+  color: #221a16;
+}
+.dark .ce-cahier .hero-stagger [role='img'],
+.dark .ce-cahier [data-part='voices'] .bg-card svg {
+  color: #ffc795;
+}
+.dark .ce-cahier .hero-stagger a[href='#how']:before {
+  filter: brightness(2.7);
+}
+.dark .ce-cahier :is(.maquette, [data-part='last'] form) {
+  color-scheme: light;
+  --background: 50 40% 97%;
+  --foreground: 165 39% 13%;
+  --muted-foreground: 167 11% 33%;
+  --primary: 9 67% 41%;
+  --secondary: 151 24% 93%;
+  --card: 0 0% 100%;
+  --card-foreground: 165 39% 13%;
+  --border: 153 13% 83%;
+  --ink: #142f2b;
+  --muted: #4c605d;
+  --wash: #e6f0e9;
+  color: var(--ink);
+}
+.dark .ce-cahier [data-part='band'] {
+  background: #192d28;
+}
+.dark .ce-cahier [data-part='band'] .w-max {
+  color: #c3dfd1;
+}
+.dark .ce-cahier :is([data-part='figures'], [data-part='last']) {
+  background: #0b1715;
+}
+.dark .ce-cahier #how .inline-flex > .h-7,
+.dark .ce-cahier [data-part='voices'] .bg-gradient-to-br {
+  background: #216153;
+}
+.dark .ce-cahier #how .grid > .space-y-4 > ul svg,
+.dark .ce-cahier [data-part='pricing'] li svg {
+  color: #99dec2;
+}
+.dark .ce-cahier [data-part='life'] {
+  background: #262523;
+}
+.dark .ce-cahier :is([data-part='voices'], [data-part='pricing']) .bg-card,
+.dark .ce-cahier [data-part='faq'],
+.dark .ce-cahier details[open] {
+  background: #172d29;
+}
+.dark .ce-cahier [data-part='pricing'] .bg-card a {
+  background: #27463e;
+}
+.dark .ce-cahier [data-part='pricing'] .bg-card a:hover {
+  background: #355d52;
+}
+.dark .ce-cahier [data-part='pricing'] .grid > div:last-child .bg-card {
+  background: #1b4237;
+  border-color: #96cab9;
+}
+.dark .ce-cahier [data-part='pricing'] .grid > div:last-child a {
+  color: #142f2b;
+  background: #ffcb98;
+}
+.dark .ce-cahier [data-part='last'] form button {
+  color: #142f2b;
+}

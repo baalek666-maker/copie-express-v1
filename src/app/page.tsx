@@ -1,3 +1,4 @@
+import './cahier.css';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -163,7 +164,7 @@ const faqs = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="ce-cahier min-h-screen flex flex-col">
       <SmoothScroll />
       <a
         href="#contenu"
@@ -205,7 +206,7 @@ export default function HomePage() {
 
       <main id="contenu" className="flex-1 flex flex-col">
       {/* Hero */}
-      <section className="flex-1 flex flex-col items-center justify-center px-6 py-16 md:py-24 relative overflow-hidden">
+      <section data-part="opening" className="flex-1 flex flex-col items-center justify-center px-6 py-16 md:py-24 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/10 blur-3xl -z-10" />
 
@@ -232,7 +233,7 @@ export default function HomePage() {
                 <strong className="text-foreground">Tu retrouves ta famille, ton cœur de métier, ta vie.</strong>
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="actions-essai flex flex-col sm:flex-row gap-3">
                 <Magnet>
                   <Button asChild size="lg" className="shadow-xl shadow-primary/30 text-base">
                     <Link href="/signup" data-track="Clic essai gratuit" data-track-emplacement="haut">
@@ -246,7 +247,7 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              <div className="flex items-center gap-2 text-sm">
+              <div className="avis-prof flex items-center gap-2 text-sm">
                 <div className="flex gap-0.5 text-orange-500" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
                 <span className="text-muted-foreground italic">
                   "J'ai retrouvé mes soirées. Mes enfants me reconnaissent."
@@ -256,6 +257,7 @@ export default function HomePage() {
             </div>
 
           <div className="hero-enter hero-enter--visual">
+            <span className="desk" aria-hidden="true" />
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-orange-500/20 rounded-2xl blur-2xl -z-10" />
               <Maquette description="Aperçu de l'écran « Mes évaluations » : la liste de tes évaluations, le nombre de copies validées et le temps gagné.">
@@ -270,7 +272,7 @@ export default function HomePage() {
       <ScrollMarquee />
 
       {/* Social proof bar */}
-      <section className="border-y bg-secondary/30 py-8">
+      <section data-part="figures" className="border-y bg-secondary/30 py-8">
         <div className="max-w-6xl mx-auto px-6">
           <FadeIn>
             <p className="text-center text-sm text-muted-foreground mb-6">
@@ -295,7 +297,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="px-6 py-20 bg-secondary/30 border-y">
+      <section data-part="how" id="how" className="px-6 py-20 bg-secondary/30 border-y">
         <div className="max-w-6xl mx-auto space-y-16">
           <FadeIn>
             <div className="text-center space-y-3">
@@ -404,7 +406,7 @@ export default function HomePage() {
       </section>
 
       {/* Features grid */}
-      <section className="px-6 py-20">
+      <section data-part="features" className="px-6 py-20">
         <div className="max-w-6xl mx-auto space-y-12">
           <FadeIn>
             <div className="text-center space-y-3">
@@ -437,7 +439,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="px-6 py-20 bg-secondary/30 border-y">
+      <section data-part="voices" className="px-6 py-20 bg-secondary/30 border-y">
         <div className="max-w-6xl mx-auto space-y-12">
           <FadeIn>
             <div className="text-center space-y-3">
@@ -496,7 +498,7 @@ export default function HomePage() {
       </section>
 
       {/* Benefits émotionnel — "Tu retrouves ta vie" */}
-      <section className="px-6 py-20">
+      <section data-part="life" className="px-6 py-20">
         <div className="max-w-6xl mx-auto space-y-12">
           <FadeIn>
             <div className="text-center space-y-3">
@@ -533,7 +535,7 @@ export default function HomePage() {
       </section>
 
       {/* Pricing — 4 forfaits réels */}
-      <section className="px-6 py-20 bg-secondary/30 border-y">
+      <section data-part="pricing" className="px-6 py-20 bg-secondary/30 border-y">
         <div className="max-w-6xl mx-auto space-y-12">
           <FadeIn>
             <div className="text-center space-y-3">
@@ -655,7 +657,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-6 py-20">
+      <section data-part="faq" className="px-6 py-20">
         <div className="max-w-3xl mx-auto space-y-12">
           <FadeIn>
             <div className="text-center space-y-3">
@@ -686,7 +688,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA final + form email capture */}
-      <section className="px-6 py-20 relative overflow-hidden bg-zinc-900 text-white">
+      <section data-part="last" className="px-6 py-20 relative overflow-hidden bg-zinc-900 text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,_rgba(255,107,74,0.15),_transparent_50%)]" />
         <FadeIn>
           <div className="max-w-2xl mx-auto text-center space-y-6">

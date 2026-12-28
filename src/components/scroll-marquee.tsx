@@ -110,7 +110,7 @@ export function ScrollMarquee() {
   }, []);
 
   return (
-    <section className="py-8 md:py-12 overflow-hidden" aria-label="Ce que tu peux corriger avec Copie Express">
+    <section data-part="band" className="py-8 md:py-12 overflow-hidden" aria-label="Ce que tu peux corriger avec Copie Express">
       <p className="sr-only">
         {EVALUATIONS.join(', ')}. {RESULTATS.join(', ')}.
       </p>
